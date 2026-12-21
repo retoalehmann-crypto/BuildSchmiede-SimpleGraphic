@@ -32,7 +32,8 @@ struct f_fontHeight_s {
 	r_tex_c* tex;
 	int		height;
 	int		numGlyph;
-	f_glyph_s glyphs[128];
+	// BuildSchmiede DE: 256 Glyphen (Latin-1 inkl. Umlaute) statt 128
+	f_glyph_s glyphs[256];
 	f_glyph_s defGlyph{0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0};
 
 	f_glyph_s const& Glyph(char ch) const {
@@ -84,7 +85,7 @@ r_font_c::r_font_c(r_renderer_c* renderer, const char* fontName)
 		}
 		else if (fh && sscanf(sub.c_str(), "GLYPH %u %u %u %d %d;", &x, &y, &w, &sl, &sr) == 5) {
 			// Add glyph
-			if (fh->numGlyph >= 128) continue;
+			if (fh->numGlyph >= 256) continue;
 			f_glyph_s* glyph = &fh->glyphs[fh->numGlyph++];
 			glyph->tcLeft = (float)x / fh->tex->fileWidth;
 			glyph->tcRight = (float)(x + w) / fh->tex->fileWidth;
